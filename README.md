@@ -1,21 +1,17 @@
-# E. coli expression-constraint analysis
+# E. coli expression-constraint: raw-data-and-code reproduction
 
-Reproducible analysis code for *Observed expression variability of essential Escherichia coli genes is reduced across conditions, whereas its association with CRISPRi fitness is assay dependent*. The strict Silvis validation fits abundance adjustment inside each training fold and uses operon-cluster bootstrap uncertainty for out-of-fold increments.
+This release contains only source-level inputs and author-written code. It intentionally contains no processed outputs, metrics, models, tables, figures, reports, manuscripts, or submission files. All such artifacts are created by running the workflow.
 
-## Scope
+## Reproduce
 
-This repository contains analysis code, fixed workflow instructions, environment specifications, and metadata needed to run the workflow. It intentionally excludes manuscripts, submission materials, result tables, and figures.
-
-The public archive contains a source-data manifest and acquisition provenance. Third-party source files are obtained from their original repositories under their own terms rather than being redistributed here.
-
-## Quick start
-
-Use Python 3.11. Install dependencies from `requirements.txt`, place the data folders from the Zenodo archive alongside this repository as described in `README_START_HERE_CN.md`, then run:
+Use Python 3.11. Create an environment from `requirements.txt` (or `environment.yml`), install DIAMOND 2.1+ for the host operating system, and put it on `PATH` (or set `DIAMOND_BIN`). Then run:
 
 ```bash
 python run_all.py
 ```
 
-## License
+Step 2 recreates the E. coli identifier mapping and essentiality labels from source annotations and Goodall supplementary workbooks. Step 13 recreates the B. subtilis labels, and step 14 recalculates reciprocal-best-hit orthologs with DIAMOND. The runner then creates `05_processed` through `16_reproducibility_guides` from the bundled source inputs. `DATA_SOURCE_MANIFEST.tsv`, created at workflow step 22, records every input checksum and source provenance.
 
-The author-generated code is released under the MIT License. Third-party data remain subject to their original source terms.
+## Scope and redistribution
+
+The package contains publicly obtained source-level research inputs and author-generated code. No manuscript, publication figure, derived result table, or precomputed model is included. Author code is MIT licensed; third-party source data retain their original terms.

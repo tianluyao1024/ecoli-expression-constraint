@@ -1,0 +1,3 @@
+# Preserve source files byte-for-byte so MANIFEST_RAW_CODE.tsv checksums remain valid.
+* -text
+.gitattributes text eol=lf

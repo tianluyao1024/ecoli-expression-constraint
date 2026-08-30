@@ -1,0 +1,26 @@
+# Reproducible workflow outputs (never commit generated artifacts)
+/03_mapping/
+/04_labels/
+/05_processed/
+/06_metrics/
+/07_models/
+/08_validation/
+/09_figures/
+/10_tables/
+/12_logs/
+/13_report/
+/14_submission_package/
+/15_figures_1200dpi/
+/16_reproducibility_guides/
+/.analysis_tools/
+/.matplotlib_cache/
+/.venv/
+/.venv311/
+__pycache__/
+*.py[cod]
+*.docx
+*.pdf
+*.tif
+*.tiff
+*submission*.zip
+*manuscript*.zip
