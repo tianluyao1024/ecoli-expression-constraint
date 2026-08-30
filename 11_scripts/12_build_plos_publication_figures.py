@@ -210,15 +210,15 @@ for i,metric in enumerate(['adjusted_mad','adjusted_ocer']):
         y=i + (-.14 if r.dataset=='Hawkins2020' else .14)
         color=BLUE if r.dataset=='Hawkins2020' else ORANGE
         ax.errorbar(r.spearman_rho,y,xerr=[[r.spearman_rho-r.ci_low],[r.ci_high-r.spearman_rho]],fmt='o',color=color,capsize=3)
-    delta=contrast[(contrast.record.eq('between_assay_contrast')) & contrast.metric.eq(metric)].iloc[0]
-    ax.text(.98,i,f'Δρ={delta.contrast_rho:.3f}\nP={delta.contrast_p_value:.1e}',ha='right',va='center',transform=ax.get_yaxis_transform(),fontsize=7)
-ax.axvline(0,color='black',lw=1); ax.set_yticks(range(2),labels); ax.invert_yaxis(); ax.set_xlabel('Spearman ρ with fitness loss (95% CI)'); ax.set_title('Assay-specific associations'); ax.legend(handles=[plt.Line2D([0],[0],marker='o',color='w',markerfacecolor=BLUE,label='Hawkins',markersize=6),plt.Line2D([0],[0],marker='o',color='w',markerfacecolor=ORANGE,label='Silvis',markersize=6)],frameon=False,loc='lower left'); panel(ax,'C')
+    delta=contrast[(contrast.record.eq('paired_shared_gene_operon_cluster_bootstrap')) & contrast.metric.eq(metric)].iloc[0]
+    ax.text(.98,i,f'Shared genes: Δρ={delta.contrast_rho:.3f}\n95% CI [{delta.contrast_ci_low_z:.3f}, {delta.contrast_ci_high_z:.3f}]',ha='right',va='center',transform=ax.get_yaxis_transform(),fontsize=6.5)
+ax.axvline(0,color='black',lw=1); ax.set_yticks(range(2),labels); ax.invert_yaxis(); ax.set_xlabel('Spearman ρ with fitness loss (95% CI)'); ax.set_title('Study effects; paired contrast',fontsize=9,pad=10); ax.legend(handles=[plt.Line2D([0],[0],marker='o',color='w',markerfacecolor=BLUE,label='Hawkins',markersize=6),plt.Line2D([0],[0],marker='o',color='w',markerfacecolor=ORANGE,label='Silvis',markersize=6)],frameon=False,loc='lower left'); panel(ax,'C')
 
 ax=axes[1,1]
 gm=read('07_models/crispri_guide_operon_hierarchical_models.tsv'); d=gm[(gm.model=='constraint_operon_guide') & gm.term.isin(['z_adjusted_mad','z_adjusted_ocer','z_median_expr','has_downstream_core_essential'])].copy()
 d['label']=d.term.map({'z_adjusted_mad':'Adjusted MAD','z_adjusted_ocer':'Adjusted OCER','z_median_expr':'Median expression','has_downstream_core_essential':'Downstream essential gene'})
 ax.errorbar(d.coefficient,np.arange(len(d)),xerr=1.96*d.standard_error,fmt='o',color=TEAL,ecolor=TEAL,capsize=3); ax.axvline(0,color='black',lw=1); ax.set_yticks(np.arange(len(d)),d.label); ax.invert_yaxis(); ax.set_xlabel('Hierarchical-model coefficient'); ax.set_title('Guide and operon context (24,149 guides)'); panel(ax,'D')
-fig.suptitle('Natural expression constraints predict CRISPRi loss in an assay-dependent manner',fontsize=13,fontweight='bold')
+fig.suptitle('Observed expression variability is associated with CRISPRi loss in an assay-dependent manner',fontsize=13,fontweight='bold')
 fig.tight_layout(rect=[0,0,1,.96]); save(fig,'Figure5_crispri_assay_heterogeneity')
 
 # Figure 6: grouped prediction
@@ -236,13 +236,13 @@ strict['label']=strict.model.map({'M1_expression_plus_essentiality':'Expression 
 ax=axes[1,0]
 ax.bar(np.arange(2),strict['median'],color=[BLUE,TEAL],width=.62)
 ax.errorbar(np.arange(2),strict['median'],yerr=[strict['median']-strict['q025'],strict['q975']-strict['median']],fmt='none',ecolor='black',capsize=3)
-ax.set_xticks(np.arange(2),strict['label']); ax.set_ylim(.45,.85); ax.set_ylabel('Held-out Spearman ρ'); ax.set_title('Strict Silvis baseline (descriptive splits)'); panel(ax,'C')
+ax.set_xticks(np.arange(2),strict['label']); ax.set_ylim(.45,.85); ax.set_ylabel('Held-out Spearman ρ'); ax.set_title('Strict Silvis baseline',fontsize=9,pad=10); panel(ax,'C')
 
 ax=axes[1,1]
 oof=read('10_tables/silvis_oof_operon_cluster_bootstrap.tsv')
 inc=oof[oof.analysis.eq('increment')].iloc[0]
 ax.errorbar([0],[inc.estimate],yerr=[[inc.estimate-inc.operon_cluster_bootstrap_ci_low],[inc.operon_cluster_bootstrap_ci_high-inc.estimate]],fmt='o',color=TEAL,capsize=5,ms=7)
-ax.axhline(0,color='black',lw=1); ax.set_xlim(-.8,.8); ax.set_xticks([0],['+ constraint']); ax.set_ylabel('OOF Δ Spearman ρ'); ax.set_title('Increment beyond expression + essentiality'); ax.text(0,inc.operon_cluster_bootstrap_ci_high+.005,f'{inc.estimate:.3f} [95% CI {inc.operon_cluster_bootstrap_ci_low:.3f}, {inc.operon_cluster_bootstrap_ci_high:.3f}]',ha='center',fontsize=7); panel(ax,'D')
+ax.axhline(0,color='black',lw=1); ax.set_xlim(-.8,.8); ax.set_xticks([0],['+ constraint']); ax.set_ylabel('OOF Δ Spearman ρ'); ax.set_title('OOF increment beyond baseline',fontsize=9,pad=10); ax.text(.98,.96,f'Δρ={inc.estimate:.3f}\n95% CI [{inc.operon_cluster_bootstrap_ci_low:.3f}, {inc.operon_cluster_bootstrap_ci_high:.3f}]',ha='right',va='top',transform=ax.transAxes,fontsize=7,bbox=dict(boxstyle='round,pad=.2',fc='white',ec='#BBBBBB',alpha=.9)); panel(ax,'D')
 fig.suptitle('Constraint adds modest Silvis rank information beyond essentiality',fontsize=13,fontweight='bold')
 fig.tight_layout(rect=[0,0,1,.96]); save(fig,'Figure6_grouped_prediction')
 
