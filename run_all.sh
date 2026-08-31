@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-PYTHON_BIN="${PYTHON_BIN:-python3}"
+if [[ -x ".venv/bin/python" ]]; then
+  PYTHON_BIN="${PYTHON_BIN:-.venv/bin/python}"
+else
+  PYTHON_BIN="${PYTHON_BIN:-python3.11}"
+fi
 "$PYTHON_BIN" run_all.py "$@"

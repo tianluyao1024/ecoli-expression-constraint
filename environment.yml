@@ -2,7 +2,7 @@ name: ecoli-expression-constraint
 channels:
   - conda-forge
 dependencies:
-  - python=3.12
+  - python=3.11
   - pandas=2.2.3
   - numpy=2.3.5
   - scipy=1.17.0
